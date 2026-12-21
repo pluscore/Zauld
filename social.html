@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Link Social Platforms · Zauld</title>
+<meta name="theme-color" content="#4fc3f7">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{--card:#fff;--coral:#ff6b3d;--teal:#17b3a3;--teal-d:#0d8578;--ink:#1c2033;--ink2:#575d7a;--paper:#fff8ee;--line:#ecdfcc;--blue:#2f6bff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:linear-gradient(#4fc3f7,#b8ecff 320px,#fff8ee 320px);color:var(--ink);font:700 16px/1.45 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif}
+body.dark{--card:#1d2030;--ink:#eef0f8;--ink2:#a6acc6;--paper:#13151f;--line:#30354a;background:linear-gradient(#1a2340,#2a3558 320px,#13151f 320px)}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:18px 14px 40px}
+.top{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:14px}
+.top h1{font-size:24px;line-height:1.15;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.back{border:none;background:rgba(255,255,255,.25);color:#fff;border-radius:12px;padding:8px 12px;font-weight:900}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 6px 0 var(--line),0 10px 30px rgba(0,0,0,.08)}
+.muted{color:var(--ink2);font-weight:600}.small{font-size:14px}
+.list{display:flex;flex-direction:column;gap:8px;max-height:62vh;overflow-y:auto;padding:2px;-webkit-overflow-scrolling:touch}
+.pl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px}
+.pl:hover{border-color:var(--teal)}.pl .nm{flex:1}.pl .ok{color:var(--teal);font-size:14px}
+.ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#fff;font:900 14px system-ui;flex:none}
+.big-ic{width:64px;height:64px;border-radius:16px;font-size:20px;margin:0 auto 8px}
+.inp{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:var(--card);color:var(--ink);margin:10px 0 4px}
+.btn{border:none;border-radius:14px;padding:12px 18px;background:var(--coral);color:#fff;font-weight:900;box-shadow:0 4px 0 #d4491d}
+.btn.teal{background:var(--teal);box-shadow:0 4px 0 var(--teal-d)}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.center{text-align:center}
+.check{width:96px;height:96px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:58px;margin:6px auto 12px;box-shadow:0 6px 0 var(--teal-d);animation:pop .5s ease}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.err{color:#d12d3a;font-size:14px;min-height:20px}
+.rm{border:none;background:none;color:#d12d3a;font-size:13px;font-weight:900}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><button class="back hidden" id="backBtn">← Back</button><h1 id="title">Link Social Platforms</h1></div>
+  <div class="card" id="view"><p class="muted">Loading…</p></div>
+</div>
+<script type="module">
+// ===== Email: a free Google Apps Script sends the Verify email from your Gmail (no Blaze needed) =====
+// Paste your Apps Script web app URL here (it ends in /exec).
+const MAIL_URL = 'https://script.google.com/macros/s/AKfycbwdE2GaQg8mtUUy8__R2XGKtJgLd7qy7Mq8Hz1oYS6JuaWbhAuKvyIeuzA_SRY0ua8l/exec';
+
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyD1wLiapQxturF7VS_nH4GgwoRguMMIKcU',
+  authDomain: 'reblokweb.firebaseapp.com',
+  projectId: 'reblokweb',
+  storageBucket: 'reblokweb.firebasestorage.app',
+  messagingSenderId: '424513423051',
+  appId: '1:424513423051:web:6a156a1983e8651202bd4e',
+  databaseURL: 'https://reblokweb-default-rtdb.firebaseio.com'
+};
+const SDK = 'https://www.gstatic.com/firebasejs/13.4.0/';
+const ZAULD = './';
+const SOCIALS = {
+  youtube: { n: 'YouTube', c: '#ff0000', t: 'YT', h: ['youtube.com', 'youtu.be'], ex: '@yourchannel or youtube.com/@yourchannel' },
+  discord: { n: 'Discord', c: '#5865f2', t: 'DC', h: ['discord.com', 'discord.gg'], ex: 'your Discord username' },
+  x: { n: 'X (formerly Twitter)', c: '#111111', t: 'X', h: ['x.com', 'twitter.com'], ex: '@yourname or x.com/yourname' },
+  facebook: { n: 'Facebook', c: '#1877f2', t: 'f', h: ['facebook.com', 'fb.com'], ex: 'facebook.com/yourpage' },
+  github: { n: 'GitHub', c: '#24292f', t: 'GH', h: ['github.com'], ex: 'yourname or github.com/yourname' },
+  instagram: { n: 'Instagram', c: '#d62976', t: 'IG', h: ['instagram.com'], ex: '@yourname or instagram.com/yourname' },
+  multyzaul: { n: 'MultyZaul', c: '#7c5cff', t: 'MZ', h: ['pluscore.github.io'], ex: 'your MultyZaul username' },
+  tiktok: { n: 'TikTok', c: '#111111', t: 'TT', h: ['tiktok.com'], ex: '@yourname or tiktok.com/@yourname' },
+  twitch: { n: 'Twitch', c: '#9146ff', t: 'TW', h: ['twitch.tv'], ex: 'yourname or twitch.tv/yourname' },
+  reddit: { n: 'Reddit', c: '#ff4500', t: 'R', h: ['reddit.com'], ex: 'u/yourname or reddit.com/user/yourname' },
+  snapchat: { n: 'Snapchat', c: '#f7d300', t: 'SC', h: ['snapchat.com'], ex: 'your Snapchat username' },
+  threads: { n: 'Threads', c: '#111111', t: 'TH', h: ['threads.net', 'threads.com'], ex: '@yourname' },
+  bluesky: { n: 'Bluesky', c: '#1185fe', t: 'BS', h: ['bsky.app'], ex: 'yourname.bsky.social' },
+  roblox: { n: 'Roblox', c: '#393b3d', t: 'RB', h: ['roblox.com'], ex: 'your Roblox username' },
+  spotify: { n: 'Spotify', c: '#1db954', t: 'SP', h: ['spotify.com'], ex: 'open.spotify.com/artist/…' },
+  linkedin: { n: 'LinkedIn', c: '#0a66c2', t: 'in', h: ['linkedin.com'], ex: 'linkedin.com/in/yourname' },
+  pinterest: { n: 'Pinterest', c: '#e60023', t: 'P', h: ['pinterest.com'], ex: 'pinterest.com/yourname' },
+  kick: { n: 'Kick', c: '#3bd618', t: 'K', h: ['kick.com'], ex: 'kick.com/yourname' },
+  yauldycircle: { n: 'YauldyCircle', c: '#8b5cf6', t: 'YC', h: ['pluscore.github.io'], ex: 'your YauldyCircle username' }
+};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const icon = (p, big) => `<span class="ic${big ? ' big-ic' : ''}" style="background:${SOCIALS[p].c};color:${p === 'snapchat' ? '#111' : '#fff'}">${esc(SOCIALS[p].t)}</span>`;
+try { const st = JSON.parse(localStorage.getItem('reblok_settings') || '{}'); if (st.light === false) document.body.classList.add('dark'); } catch (e) { }
+
+// the same check the game uses: a link must really go to that platform, otherwise it's a username
+function linkOk(p, v) {
+  const P = SOCIALS[p]; v = String(v || '').trim().slice(0, 200);
+  if (/^https?:\/\//i.test(v) || /^(www\.)?[a-z0-9-]+\.[a-z]{2,}\//i.test(v)) {
+    try {
+      const u = new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v);
+      u.protocol = 'https:';
+      const host = u.hostname.toLowerCase().replace(/^www\./, '');
+      if (!P.h.some(h => host === h || host.endsWith('.' + h))) return { err: `That link isn't a ${P.n} link.` };
+      if ((p === 'multyzaul' || p === 'yauldycircle') && !u.pathname.toLowerCase().startsWith('/' + p)) return { err: `That link isn't a ${P.n} link.` };
+      return { v: u.href };
+    } catch (e) { return { err: "That link doesn't look right." }; }
+  }
+  const user = v.replace(/^@+/, '').replace(/^u\//, '');
+  if (!user) return { err: 'Type your username or paste your profile link.' };
+  if (!/^[A-Za-z0-9_.\-#]{1,40}$/.test(user)) return { err: 'Usernames can only use letters, numbers and _ . - #' };
+  return { v: user };
+}
+const mask = e => { const m = /^([^@]*)@(.+)$/.exec(e || ''); return m ? (m[1].slice(0, 2) || '') + '•••@' + m[2] : ''; };
+async function sha(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+
+let user = null, prof = null, F = null, db = null;
+const view = h => { $('#view').innerHTML = h; };
+function setTop(t, back) { $('#title').textContent = t; $('#backBtn').classList.toggle('hidden', !back); $('#backBtn').onclick = back || null; }
+
+async function boot() {
+  let app, A;
+  try {
+    [app, A, F] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-firestore.js')]);
+  } catch (e) { view('<p class="err">Couldn\'t connect. Check your internet and reload.</p>'); return; }
+  const fb = app.initializeApp(FIREBASE_CONFIG); db = F.getFirestore(fb);
+  const auth = A.getAuth(fb);
+  user = await new Promise(res => { const off = A.onAuthStateChanged(auth, u => { off(); res(u); }); });
+  if (!user || user.isAnonymous) {
+    setTop('Link Social Platforms');
+    view(`<div class="center"><p style="font-size:44px">🔐</p><h2>Sign in to Zauld first</h2><p class="muted">Open Zauld on this device, sign in, then tap <b>Settings → Link</b> again.</p><div class="row" style="justify-content:center"><a class="btn" href="${ZAULD}" style="text-decoration:none">Open Zauld</a></div></div>`);
+    return;
+  }
+  await loadProf();
+  const tok = new URLSearchParams(location.search).get('verify');
+  if (tok) verify(tok); else showList();
+}
+async function loadProf() { const s = await F.getDoc(F.doc(db, 'profiles', user.uid)); prof = s.exists() ? s.data() : {}; }
+const linked = () => (Array.isArray(prof.socials) ? prof.socials : []).filter(s => s && SOCIALS[s.p]);
+
+function showList() {
+  history.replaceState(null, '', location.pathname);
+  setTop('Link Social Platforms');
+  const L = linked();
+  view(`<p class="muted small" style="margin-bottom:10px">Pick a platform to add to your Zauld profile. Other players can see your links when they open your profile.</p>
+    <div class="list">${Object.keys(SOCIALS).map(p => { const on = L.find(s => s.p === p); return `<button class="pl" data-p="${p}">${icon(p)}<span class="nm">${esc(SOCIALS[p].n)}${on ? `<br><small class="muted">${esc(String(on.v).replace(/^https:\/\/(www\.)?/, ''))}</small>` : ''}</span>${on ? '<span class="ok">✓ Linked</span>' : '<span class="muted">›</span>'}</button>`; }).join('')}</div>`);
+  $('#view').onclick = e => { const b = e.target.closest('[data-p]'); if (b) showForm(b.dataset.p); };
+}
+function showForm(p) {
+  const P = SOCIALS[p], on = linked().find(s => s.p === p);
+  setTop(P.n, showList);
+  view(`<div class="center">${icon(p, true)}<h2>${esc(P.n)}</h2></div>
+    <label class="small" for="val">Your username or profile link on ${esc(P.n)}</label>
+    <input class="inp" id="val" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(P.ex)}" value="${on ? esc(on.v) : ''}">
+    <p class="err" id="err"></p>
+    <p class="muted small">After you press Save, we'll send an email to <b>${esc(mask(user.email))}</b>. Press the blue Verify button in it to finish.</p>
+    <div class="row"><button class="btn ghost" id="cancel">← Back</button><button class="btn teal" id="save" style="flex:1">Save</button></div>
+    ${on ? '<div class="row" style="justify-content:center"><button class="rm" id="unlink">Remove this link from my profile</button></div>' : ''}`);
+  $('#view').onclick = null;
+  $('#cancel').onclick = showList;
+  $('#val').oninput = () => { $('#err').textContent = ''; };
+  $('#save').onclick = () => save(p);
+  if (on) $('#unlink').onclick = async () => { await F.updateDoc(F.doc(db, 'profiles', user.uid), { socials: linked().filter(s => s.p !== p) }); await loadProf(); showList(); };
+}
+async function save(p) {
+  const r = linkOk(p, $('#val').value);
+  if (r.err) { $('#err').textContent = r.err; return; }
+  if (!user.email) { $('#err').textContent = "Your account doesn't have an email, so we can't verify it."; return; }
+  if (!/^https:\/\/script\.google\.com\//.test(MAIL_URL)) { $('#err').textContent = "Email sending isn't set up yet. (Zauld team: add the Apps Script URL to social.html.)"; return; }
+  $('#save').disabled = true; $('#save').textContent = 'Sending…';
+  const token = [...crypto.getRandomValues(new Uint8Array(24))].map(x => x.toString(16).padStart(2, '0')).join('');
+  try {
+    await F.updateDoc(F.doc(db, 'profiles', user.uid), { socialPending: { p, v: r.v, h: await sha(token), at: Date.now() } });
+    // the script checks who is signed in with Google, so the email can only ever go to this player's own address
+    const res = await fetch(MAIL_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
+      idToken: await user.getIdToken(),
+      name: prof.displayName || prof.username || 'Player',
+      platform: SOCIALS[p].n,
+      link: location.origin + location.pathname + '?verify=' + token
+    }) });
+    const out = await res.json().catch(() => ({}));
+    if (!out.ok) throw new Error(out.error || 'failed');
+  } catch (e) {
+    $('#save').disabled = false; $('#save').textContent = 'Save';
+    $('#err').textContent = /wait/.test(e.message) ? 'We just sent you an email. Wait a minute before asking for another one.' : /limit/.test(e.message) ? "You've asked for a lot of emails today. Try again tomorrow." : "Couldn't send the email. Try again in a minute.";
+    return;
+  }
+  setTop('Check your email', showList);
+  view(`<div class="center"><p style="font-size:50px">📧</p><h2>Check your email</h2><p class="muted">We sent an email to <b>${esc(mask(user.email))}</b>. Press the blue <b>Verify</b> button in it to link ${esc(SOCIALS[p].n)} to your Zauld account.</p>
+    <p class="muted small" style="margin-top:8px">Can't find it? Look in Spam or Promotions. The link works for 24 hours.</p><div class="row" style="justify-content:center"><button class="btn ghost" id="again">← Back</button></div></div>`);
+  $('#again').onclick = showList;
+}
+async function verify(tok) {
+  setTop('Linking…');
+  const pend = prof.socialPending;
+  const ok = pend && SOCIALS[pend.p] && typeof pend.h === 'string' && Date.now() - (pend.at || 0) < 86400000 && pend.h === await sha(tok);
+  if (!ok) {
+    view(`<div class="center"><p style="font-size:44px">⚠️</p><h2>This link doesn't work</h2><p class="muted">It may be old, already used, or opened on a different account. Open Zauld, go to Settings → Link and try again.</p><div class="row" style="justify-content:center"><a class="btn" href="${ZAULD}" style="text-decoration:none">Go back to Zauld</a></div></div>`);
+    return;
+  }
+  const L = linked().filter(s => s.p !== pend.p); L.push({ p: pend.p, v: pend.v, at: Date.now() });
+  try { await F.updateDoc(F.doc(db, 'profiles', user.uid), { socials: L.slice(-20), socialPending: F.deleteField() }); }
+  catch (e) { view('<p class="err">Couldn\'t save. Check your internet and open the email link again.</p>'); return; }
+  await loadProf();
+  history.replaceState(null, '', location.pathname);
+  setTop('Linked!');
+  view(`<div class="center"><div class="check">✓</div><h2>${esc(SOCIALS[pend.p].n)} is linked</h2><p class="muted">It now shows on your Zauld profile. Players can tap 🔗 Links on your profile to see it.</p>
+    <div class="row" style="justify-content:center"><a class="btn teal" href="${ZAULD}" style="text-decoration:none">Go back to Zauld</a><button class="btn ghost" id="more">Link more</button></div></div>`);
+  $('#more').onclick = showList;
+}
+boot();
+</script>
+</body>
+</html>
