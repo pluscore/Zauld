@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zauld Wiki</title>
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--ink:#1c2033;--muted:#5d6380;--bg:#f6f2ea;--card:#fff;--teal:#17b3a3;--purple:#7c4dff;--orange:#ff6b3d}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:linear-gradient(135deg,#5b3cc4,#7c4dff 55%,#17b3a3);color:#fff;padding:34px 20px 30px;text-align:center}
+header h1{margin:0;font-size:clamp(34px,7vw,52px);letter-spacing:.5px}
+header p{margin:6px auto 16px;max-width:620px;opacity:.92}
+.search{max-width:460px;margin:0 auto;display:flex}
+.search input{flex:1;font:inherit;font-size:16px;padding:12px 16px;border-radius:14px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);outline:none}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 60px;display:grid;grid-template-columns:230px 1fr;gap:26px}
+nav.toc{position:sticky;top:14px;align-self:start;background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);padding:14px 12px;max-height:calc(100vh - 28px);overflow:auto}
+nav.toc b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:8px 6px 4px}
+nav.toc a{display:block;padding:5px 8px;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav.toc a:hover{background:#efe9ff;color:var(--purple)}
+.top{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 16px;text-decoration:none;font-weight:800;box-shadow:0 4px 0 var(--ink)}
+.btn.alt{background:#fff;color:var(--ink)}
+section{background:var(--card);border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:18px 22px;margin:0 0 22px;scroll-margin-top:14px}
+section h2{margin:0 0 6px;font-size:26px;display:flex;align-items:center;gap:10px}
+section h3{margin:18px 0 4px;font-size:18px}
+section p{margin:6px 0}
+.muted{color:var(--muted)}
+ul{margin:6px 0;padding-left:22px}li{margin:3px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:10px}
+.tile{border:2px solid #e3dccd;border-radius:14px;padding:12px 14px;background:#fffdf8}
+.tile>b{display:block;font-size:16px}.tile>span:not(.tag){display:block;font-size:14px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:#ece4ff;color:#5b2fd6;vertical-align:middle}
+.tag.t{background:#d8f6f1;color:#0f8f82}.tag.o{background:#ffe3d6;color:#c2371b}
+code,kbd{font-family:ui-monospace,Consolas,monospace;background:#f1ecff;border-radius:6px;padding:1px 6px;font-size:14px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:2px solid #eee6d6;vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+.hide{display:none}
+.none{display:none;text-align:center;padding:30px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 0 30px}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}nav.toc{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:4px}nav.toc b{width:100%}}
+@media (prefers-color-scheme:dark){:root{--ink:#e9e6ff;--muted:#a8acc8;--bg:#14142a;--card:#1f1f3a}section,nav.toc{border-color:#3a3a66;box-shadow:0 5px 0 #0b0b1c}.tile{background:#26264a;border-color:#3a3a66}th,td{border-color:#33335a}code,kbd{background:#2e2b55}.search input{background:#1f1f3a;color:var(--ink);border-color:#3a3a66;box-shadow:0 4px 0 #0b0b1c}.btn{border-color:#0b0b1c;box-shadow:0 4px 0 #0b0b1c}.btn.alt{background:#2b2b50;color:var(--ink)}nav.toc a:hover{background:#2e2b55}}
+</style></head><body>
+<header>
+  <h1>📘 Zauld Wiki</h1>
+  <p>Everything you need to know about Zauld<!--HUB--> and ZauldHub<!--/HUB-->: game modes, minigames, worlds, blocks, the Studio, ranks and more.</p>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki…" aria-label="Search the wiki" autocomplete="off"></div>
+</header>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <b>Zauld</b>
+  <a href="#about">What is Zauld?</a>
+  <a href="#start">Getting started</a>
+  <a href="#modes">Game modes</a>
+  <a href="#dims">Dimensions</a>
+  <a href="#minigames">Minigames</a>
+  <a href="#games">Games</a>
+  <a href="#zauldworld">ZauldWorld &amp; the Moon</a>
+  <a href="#blocks">Blocks &amp; items</a>
+  <a href="#studio">Studio &amp; Code</a>
+  <a href="#online">Friends &amp; multiplayer</a>
+  <a href="#ranks">ReGems &amp; ranks</a>
+  <a href="#settings">Settings</a>
+  <a href="#commands">Commands</a>
+  <a href="#controls">Controls</a>
+  <a href="#safety">Safety</a>
+  <!--HUB--><b>ZauldHub</b>
+  <a href="#hub">What is ZauldHub?</a>
+  <a href="#hubfeatures">ZauldHub sections</a><!--/HUB-->
+  <b>Help</b>
+  <a href="#faq">FAQ</a>
+</nav>
+<main>
+<div class="top"><a class="btn" href="./">▶ Play Zauld</a></div>
+
+<section id="about">
+  <h2>🧱 What is Zauld?</h2>
+  <p>Zauld is a block-building sandbox game you play right in your browser<!--WEB-->, on Android from Google Play<!--/WEB--> and more. Build anything you can imagine, survive the night, explore other dimensions, play minigames against bots or real players, and make your own games in the Studio.</p>
+  <p>Zauld was made by the PlusCore team. The game keeps growing with new blocks, worlds and minigames all the time.</p>
+</section>
+
+<section id="start">
+  <h2>🚀 Getting started</h2>
+  <ul>
+    <li><b>Make an account</b> to save your worlds, add friends, earn ReGems and play online. You can also play as a guest.</li>
+    <li><b>Pick a username</b> (others use it to find you) and a <b>display name</b> (what shows above your head).</li>
+    <li><b>Customize your avatar</b> on the Avatar page: skin, hair, shirt, pants, hats and more.</li>
+    <li>On the Home page, press <b>Play</b> on a game mode or minigame. Each game mode keeps its own saved world.</li>
+  </ul>
+</section>
+
+<section id="modes">
+  <h2>🌍 Game modes</h2>
+  <div class="grid">
+    <div class="tile"><b>Survival</b><span>Gather, craft and survive the night. Glooms come out in the dark. Find fruit and chests, craft a Jungle Totem and beat the Gorilla boss.</span></div>
+    <div class="tile"><b>Creative</b><span>Every block, unlimited. Fly around and build whatever you like.</span></div>
+    <div class="tile"><b>Peaceful</b><span>Explore and build at your own pace. No monsters and no damage.</span></div>
+    <div class="tile"><b>Adventure</b><span>Used by custom games and minigames. You play the map the creator made.</span></div>
+  </div>
+  <h3>Worlds</h3>
+  <p>Worlds have biomes (plains, forests, birch and cherry groves, savannas and swamps), caves, ores, rivers and mountains. Use a <b>seed</b> to make the same world again. Open your backpack to craft: logs into planks, sand into glass and lots more.</p>
+</section>
+
+<section id="dims">
+  <h2>🔥 Dimensions</h2>
+  <ul>
+    <li><b>The Nether:</b> craft a Nether rift (2 diamonds + 4 coal ore), place it and step in. Ancient HardStone hides deep in the Nether.</li>
+    <li><b>The End:</b> craft an End rift to reach floating starstone islands and void crystals.</li>
+    <li><b>The Unknown:</b> nobody quite knows how to get there… keep exploring.</li>
+  </ul>
+  <p class="muted">Step into the rift again to go home. Beds don't work outside the Overworld.</p>
+</section>
+
+<section id="minigames">
+  <h2>⚔️ Minigames</h2>
+  <p>Minigames open a 20-second lobby. Real players who join take the place of bots.</p>
+  <table>
+    <tr><th>Minigame</th><th>How to play</th></tr>
+    <tr><td><b>BedWars</b></td><td>Protect your bed, collect copper and gold, buy gear in the shop and break every enemy bed. Solo or duos.</td></tr>
+    <tr><td><b>SkyWars</b></td><td>Start on a floating island, loot the crates, bridge out and be the last one standing.</td></tr>
+    <tr><td><b>Horde</b></td><td>Hold the arena against wave after wave of monsters. How long can you last?</td></tr>
+    <tr><td><b>TAG</b></td><td>Meet Beb in the village and play tag in the big box. Survive 5 minutes. Get tagged and you're IT!</td></tr>
+    <tr><td><b>Hide'n Seek</b> <span class="tag">New</span></td><td>One random player is the <b>Seeker</b> and everyone else <b>hides</b> around town. Hiders get 30 seconds while the Seeker's screen goes dark. Then the Seeker has 3 minutes to tag everyone. Hiders win if anyone stays hidden!</td></tr>
+  </table>
+</section>
+
+<section id="games">
+  <h2>🎮 Games</h2>
+  <p>Find these under <b>More → Games</b>.</p>
+  <div class="grid">
+    <div class="tile"><b>Sky Block</b><span>Start on a tiny island in the sky. Grow it with the cobble generator, trade with the islanders and finish the Guide's quests.</span></div>
+    <div class="tile"><b>Kingdoms</b><span>Start in the royal city of Kingsreach. Talk to the townsfolk and travel the land to discover endless cities, each with its own look.</span></div>
+    <div class="tile"><b>ZauldWorld</b> <span class="tag">New</span><span>A realistic survival Earth with real places, and a Rocket Ship to the Moon. See below!</span></div>
+  </div>
+</section>
+
+<section id="zauldworld">
+  <h2>🌎 ZauldWorld &amp; the Moon</h2>
+  <p>ZauldWorld is the whole planet Earth in blocks, with real coastlines and mountains where the real ones are: the Himalayas, the Andes, the Alps, the Rockies and more. There are deserts like the Sahara, the Amazon rainforest, cherry trees in Japan and ice at the poles.</p>
+  <ul>
+    <li>There are <b>no buildings</b>, just land, trees and flowers, except for <b>one Rocket Ship at the North Pole</b>.</li>
+    <li>You start in Canada. A box at the top shows the place you're in and how far away the rocket is. North is <code>−Z</code>.</li>
+    <li>Right-click (or tap) the rocket's door to fly to <b>the Moon</b>.</li>
+  </ul>
+  <h3>The Moon</h3>
+  <ul>
+    <li>Low gravity: jump really high, and falls hurt less.</li>
+    <li>Explore craters and caves, and find <b>Strange Machines</b>. Poke one to see what it does. It might give you something!</li>
+    <li>Mine <b>Moonlit Ore</b> with a pickaxe to get <b>Moonlit Shards</b>.</li>
+    <li>A Rocket Ship waits at the landing site to fly you back to Earth.</li>
+  </ul>
+  <p class="muted">Rifts and <code>/dim</code> don't work in ZauldWorld. The rocket is the only way up.</p>
+</section>
+
+<section id="blocks">
+  <h2>💎 Blocks &amp; items</h2>
+  <p>Zauld has hundreds of blocks and items: woods, stones, wool and concrete in 16 colours, ores and gems, furniture, redstone parts, food, tools, swords and armor.</p>
+  <h3>Newest blocks</h3>
+  <table>
+    <tr><th>Block</th><th>What it does</th></tr>
+    <tr><td><b>One-Way Glass</b></td><td>Looks like a dark mirror from the front, but you can see straight through it from behind. It faces you when placed.</td></tr>
+    <tr><td><b>Glass Pane</b></td><td>A thin sheet of glass. Turn it with the wrench.</td></tr>
+    <tr><td><b>Wildflowers</b></td><td>Colourful little flowers.</td></tr>
+    <tr><td><b>Moon Rock</b> and <b>Strange Machine</b></td><td>Found on the Moon.</td></tr>
+  </table>
+  <h3>Code-only blocks <span class="tag o">Code only</span></h3>
+  <p>These blocks are <b>not</b> in the Creative inventory and can't be crafted or given with <code>/give</code>. You can only get them with Code (for example <code>api.giveItem(myId, "Circle Block")</code>).</p>
+  <p><b>Circle Block</b>, <b>Useless Dirt</b> (drops nothing!), <b>Rocket Ship</b> and <b>Moonlit Ore</b>, plus older ones like Lapis Lazuli, Rainbow Block, Glitch Block and the Invisible Block.</p>
+</section>
+
+<section id="studio">
+  <h2>🛠️ Studio &amp; Code</h2>
+  <p>The <b>Studio</b> lets you build your own game on flat land, then publish it so other players can play it from the Home page.</p>
+  <ul>
+    <li><b>Code blocks</b> run JavaScript when they get a redstone signal. Code only works in Creative or the Studio.</li>
+    <li>Use the code API to give items, send messages, set blocks, spawn mobs, move players and more.</li>
+    <li>Add <b>NPCs</b> with their own skins and ranks, and react when players click them with <code>OnPlayerClickNPC</code>.</li>
+    <li>Code is safe by design: it runs in a sandbox and can't hack other players.</li>
+  </ul>
+</section>
+
+<section id="online">
+  <h2>👥 Friends &amp; multiplayer</h2>
+  <ul>
+    <li>Add friends by username and see when they're online.</li>
+    <li>Join a friend's world, or make your world public, friends-only, private or whitelist-only.</li>
+    <li>Chat in online worlds and matches. Tap anywhere outside the chat box to close it.</li>
+    <li>Share world codes to let others copy your builds.</li>
+  </ul>
+</section>
+
+<section id="ranks">
+  <h2>⭐ ReGems &amp; ranks</h2>
+  <ul>
+    <li><b>ReGems</b> are Zauld's currency. Earn them by playing, finishing achievements and winning, then spend them in the Shop on cosmetics and more.</li>
+    <li><b>RePlus</b> <span class="tag t">Rank</span>: a ★ by your name in chat, plus capes and extras.</li>
+    <li><b>PreRe</b> <span class="tag">Rank</span>: unlocks the <b>Gameplay</b> section with music, the Music Maker, videos, clips and livestreams, plus PreRe texture packs.</li>
+    <li><b>Verified ✔</b>: a blue check for big creators, so nobody can pretend to be them.</li>
+    <li><b>Achievements</b>: unlock them by exploring, building and winning.</li>
+  </ul>
+</section>
+
+<section id="settings">
+  <h2>⚙️ Settings</h2>
+  <ul>
+    <li><b>Controls:</b> change keys, mouse sensitivity and auto-jump.</li>
+    <li><b>Light / Dark</b> switch for the menus.</li>
+    <li><b>Graphics:</b> render distance, field of view, shaders, texture packs and FPS.</li>
+    <!--WEB--><li><b>Link Social Platforms:</b> add your YouTube, Discord, TikTok and more to your profile.</li><!--/WEB-->
+    <li><b>Wiki:</b> opens this page.</li>
+  </ul>
+</section>
+
+<section id="commands">
+  <h2>⌨️ Commands</h2>
+  <p>Open chat and type a command. Some need Creative mode.</p>
+  <table>
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code>/help</code></td><td>Lists the commands.</td></tr>
+    <tr><td><code>/time day</code> · <code>/time night</code></td><td>Changes the time.</td></tr>
+    <tr><td><code>/tp x y z</code></td><td>Teleports you (Creative).</td></tr>
+    <tr><td><code>/spawn</code></td><td>Takes you back to spawn.</td></tr>
+    <tr><td><code>/fly</code></td><td>Turns flying on or off.</td></tr>
+    <tr><td><code>/seed</code></td><td>Shows the world's seed.</td></tr>
+    <tr><td><code>/clear</code></td><td>Clears your inventory.</td></tr>
+    <tr><td><code>/give &lt;item&gt; [amount]</code></td><td>Gives you an item (Creative). Code-only blocks can't be given.</td></tr>
+    <tr><td><code>/gamemode &lt;mode&gt;</code></td><td>Changes game mode in your own worlds.</td></tr>
+    <tr><td><code>/scale &lt;size&gt;</code></td><td>Makes you bigger or smaller.</td></tr>
+    <tr><td><code>/dim overworld|nether|end</code></td><td>Travel between dimensions (Creative).</td></tr>
+  </table>
+</section>
+
+<section id="controls">
+  <h2>🎮 Controls</h2>
+  <table>
+    <tr><th>Action</th><th>Computer</th><th>Phone / tablet</th></tr>
+    <tr><td>Move</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td>Joystick</td></tr>
+    <tr><td>Jump</td><td><kbd>Space</kbd></td><td>Jump button</td></tr>
+    <tr><td>Break / attack</td><td>Left click (hold)</td><td>Press and hold</td></tr>
+    <tr><td>Place / use</td><td>Right click</td><td>Tap</td></tr>
+    <tr><td>Backpack</td><td><kbd>E</kbd></td><td>Grid button</td></tr>
+    <tr><td>Chat</td><td><kbd>T</kbd></td><td>Chat button</td></tr>
+    <tr><td>Fly (Creative)</td><td>Double-tap <kbd>Space</kbd> or <kbd>F</kbd></td><td>Double-tap jump</td></tr>
+  </table>
+  <p class="muted">You can change every key in Settings.</p>
+</section>
+
+<section id="safety">
+  <h2>🛡️ Safety</h2>
+  <ul>
+    <li>A chat filter that can't be turned off hides bad words for everyone.</li>
+    <li>Report players or posts that break the rules. The owner of Zauld reviews every report.</li>
+    <li>Block players you don't want to hear from.</li>
+    <li>Breaking the rules can get you timed out, kicked or banned.</li>
+    <li>Zauld is made for players aged 13 and up.</li>
+  </ul>
+</section>
+
+<!--HUB-->
+<section id="hub">
+  <h2>🌐 What is ZauldHub?</h2>
+  <p>ZauldHub is Zauld's community site. It uses the <b>same account</b> as Zauld, so your username, avatar, friends and ranks are already there.</p>
+  <p>Hang out with other players, share what you make, find new games and chat with friends, even when you're not in the game.</p>
+</section>
+
+<section id="hubfeatures">
+  <h2>🧩 ZauldHub sections</h2>
+  <div class="grid">
+    <div class="tile"><b>🏠 Home</b><span>See friend requests, friends who are online, new games by players, and find any player by username.</span></div>
+    <div class="tile"><b>📰 Feed</b><span>Posts from the community. Like, share and report posts.</span></div>
+    <div class="tile"><b>➕ Create</b><span>Post a message, a picture, a <b>texture pack</b>, a <b>shader</b> or a <b>PFP</b> (profile picture).</span></div>
+    <div class="tile"><b>💧 Leaks</b><span>Sneak peeks of what's coming next to Zauld.</span></div>
+    <div class="tile"><b>🎬 Animate</b><span>The Animation Studio: animate Zauld blocks, characters, words and sparkles, then save it as a video or post it.</span></div>
+    <div class="tile"><b>🎮 Games</b><span>Browse and play games made by players in the Studio.</span></div>
+    <div class="tile"><b>👥 Friends</b><span>Your friends, requests and who's online.</span></div>
+    <div class="tile"><b>💬 Chats</b><span>Private messages with your friends.</span></div>
+    <div class="tile"><b>🙂 Profile</b><span>Your profile, followers, the people you follow and the games you made.</span></div>
+  </div>
+  <p class="muted">Before you post for the first time, ZauldHub asks you to agree to the community rules.</p>
+</section>
+<!--/HUB-->
+
+<section id="faq">
+  <h2>❓ FAQ</h2>
+  <h3>Is Zauld free?</h3>
+  <p>Yes! Zauld is free to play. Ranks and some cosmetics can be unlocked with ReGems.</p>
+  <h3>Do I need an account?</h3>
+  <p>No, you can play as a guest. You need an account to save online, add friends, play online and earn ReGems.</p>
+  <h3>Why can't I find a block in Creative?</h3>
+  <p>It might be a <b>code-only</b> block. Those only come from Code in the Studio or Creative.</p>
+  <h3>How do I get to the Moon?</h3>
+  <p>Play ZauldWorld, travel north to the North Pole, find the Rocket Ship and use its door.</p>
+  <h3>How do I play with friends?</h3>
+  <p>Join a minigame at the same time to land in the same lobby, or join a friend's world from the Friends page.</p>
+</section>
+<p class="none" id="none">Nothing found. Try a different word.</p>
+<footer>Zauld Wiki · made for the Zauld community</footer>
+</main>
+</div>
+<script>
+// search: hides sections that don't mention the words you type
+const q = document.getElementById('q'), secs = [...document.querySelectorAll('main section')], none = document.getElementById('none');
+q.addEventListener('input', () => {
+  const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  let shown = 0;
+  for (const s of secs) {
+    const ok = !words.length || words.every(w => s.textContent.toLowerCase().includes(w));
+    s.classList.toggle('hide', !ok); if (ok) shown++;
+  }
+  none.style.display = shown ? 'none' : 'block';
+});
+</script>
+</body></html>
