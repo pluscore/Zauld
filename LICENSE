@@ -1,0 +1,72 @@
+Zauld - All Rights Reserved License
+
+Copyright (c) 2026 PlusCore. All rights reserved.
+
+This repository contains the source code, artwork, textures, sounds, music,
+videos, text and other files of the game "Zauld" (together, "the Software").
+The Software is published here so that it can be played on the official
+Zauld website. It is NOT open source.
+
+
+1. WHAT YOU MAY DO
+
+   You may play Zauld for free through its official releases:
+     - the official website (pluscore.github.io/Zauld),
+     - the official Google Play app, and
+     - official listings on game portals published by PlusCore.
+
+   You may look at the code in this repository to learn from it.
+
+   You may share links to the official releases, and post your own
+   screenshots, videos, streams and reviews of Zauld (including monetized
+   videos and streams).
+
+
+2. WHAT YOU MAY NOT DO (without written permission from PlusCore)
+
+   You may not:
+     - copy, re-upload, re-host or mirror the Software, in whole or in part;
+     - modify the Software, or publish modified versions of it ("forks");
+     - sell, rent, license or otherwise distribute the Software;
+     - use the Software, or any part of it, in another game, app or product;
+     - use the Zauld name, logo or icon in a way that suggests your work is
+       made by, or approved by, PlusCore;
+     - remove or change this license or any copyright notice.
+
+   Forking this repository on GitHub, as GitHub's Terms of Service allow, does
+   not give you any of the rights listed above.
+
+
+3. PLAYER CONTENT
+
+   Worlds, builds, games, code and other content that players make inside
+   Zauld belong to the players who made them. By publishing content inside
+   Zauld, a player allows PlusCore to store, show and share that content
+   inside Zauld and its official releases.
+
+
+4. THIRD-PARTY SOFTWARE
+
+   Zauld uses three.js (https://threejs.org), Copyright 2010-2021 Three.js
+   Authors, which is licensed under the MIT License. The MIT License applies to
+   three.js only, not to the rest of the Software. Wherever a copy of three.js
+   is included (three.min.js), its copyright notice must be kept.
+
+   Zauld also uses Google Firebase services under Google's own terms.
+
+
+5. NO WARRANTY
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+   PLUSCORE BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+   ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+   CONNECTION WITH THE SOFTWARE OR THE USE OF OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+
+6. CONTACT
+
+   To ask for permission, or to report a copy of Zauld that breaks this
+   license, email: playverseofficial0@gmail.com
